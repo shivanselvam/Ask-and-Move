@@ -1,0 +1,453 @@
+/* ===============================================
+   ASK&MOVE - SHARED STYLES
+   Common CSS used across all pages
+   =============================================== */
+
+/* ===== GLOBAL RESETS ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', 'Manrope', Arial, sans-serif;
+}
+
+/* ===== BUTTONS ===== */
+.btn,
+.login-btn {
+  padding: 18px;
+  font-size: 18px;
+  font-weight: 500;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2.5px solid orange;
+  color: #222;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.btn:hover,
+.login-btn:hover {
+  background: #f5f5f5;
+  border-color: red;
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== HOME BUTTON (appears on many pages) ===== */
+.homeBtn {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  width: 96px;
+  height: 96px;
+  background: #000;
+  color: #fff;
+  font-size: 40px;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.3s ease;
+}
+
+.homeBtn:hover {
+  transform: scale(1.05);
+}
+
+/* ===== BACK BUTTON ===== */
+.back-btn {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  /* Home is top-left, Back is top-right */
+  width: 96px;
+  height: 96px;
+  background: #ffffff;
+  color: #000;
+  font-size: 32px;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  border: 4px solid #000;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.back-btn:hover {
+  transform: scale(1.05);
+  background: #f0f0f0;
+}
+
+.back-btn:active {
+  transform: scale(0.95);
+}
+
+/* ===== LOGOUT BUTTON ===== */
+.logout-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  padding: 14px 26px;
+  background: #ffffff;
+  border: 2.5px solid orange;
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+.logout-btn:hover {
+  background: #f5f5f5;
+  border-color: red;
+}
+
+/* ===== CARDS ===== */
+.card,
+.login-card,
+.appCard {
+  background: #ffffff;
+  padding: 40px 35px;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.login-card {
+  width: 420px;
+  text-align: center;
+}
+
+.appCard {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 32px;
+  border-radius: 32px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.18);
+}
+
+/* ===== FORM INPUTS ===== */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="tel"],
+select {
+  width: 100%;
+  padding: 18px;
+  margin: 14px 0;
+  border-radius: 12px;
+  border: 1.5px solid #ccc;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #ff9800;
+}
+
+/* ===== MODAL OVERLAY ===== */
+.overlay,
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  /* Slightly increased blur for better depth */
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.overlay.show,
+.modal-overlay.show {
+  display: flex;
+}
+
+/* ===== MODAL/POPUP ===== */
+.modal,
+.popup {
+  display: none;
+  /* Hidden by default */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 440px;
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 22px;
+  /* Slightly smoother corners */
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+  z-index: 1001;
+  /* Above the overlay */
+  animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalPop {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal h3,
+.popup h3 {
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+/* ===== CLOSE/BACK BUTTON IN MODAL ===== */
+.close,
+.modal-back {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 24px;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.close {
+  color: #ff3b3b;
+}
+
+.modal-back {
+  right: auto;
+  left: 20px;
+  color: #555;
+  font-size: 20px;
+}
+
+.close:hover,
+.modal-back:hover {
+  background: #f5f5f5;
+}
+
+/* ===== LOADER/SPINNER ===== */
+.loader {
+  display: none;
+  margin-top: 24px;
+}
+
+.loader.show {
+  display: block;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #ddd;
+  border-top: 5px solid orange;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== GLOBAL PRELOADER ===== */
+.global-preloader {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  /* Topmost */
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+.global-preloader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader-content {
+  text-align: center;
+}
+
+.preloader-logo {
+  width: 120px;
+  height: auto;
+  margin-bottom: 30px;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+.circular-loader {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(255, 152, 0, 0.1);
+  border-top: 4px solid #ff9800;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+/* ===== SUCCESS ANIMATION ===== */
+.tick {
+  font-size: 70px;
+  color: #2ecc71;
+  font-weight: 900;
+  animation: tickPop 0.6s ease;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+@keyframes tickPop {
+  0% {
+    transform: scale(0);
+  }
+
+  70% {
+    transform: scale(1.3);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ===== SUCCESS MODAL ===== */
+#successModal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  padding: 32px;
+  width: 360px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  display: none;
+  z-index: 1001;
+}
+
+#successModal.show {
+  display: block;
+}
+
+/* ===== APP LOGO ===== */
+.app-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 22px auto;
+  object-fit: contain;
+}
+
+/* ===== BUTTON GROUP ===== */
+.btn-group {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.btn.half {
+  width: 50%;
+  margin-top: 0;
+}
+
+/* ===== UTILITY CLASSES ===== */
+.text-center {
+  text-align: center;
+}
+
+.mt-1 {
+  margin-top: 10px;
+}
+
+.mt-2 {
+  margin-top: 20px;
+}
+
+.mt-3 {
+  margin-top: 30px;
+}
+
+.mb-1 {
+  margin-bottom: 10px;
+}
+
+.mb-2 {
+  margin-bottom: 20px;
+}
+
+.mb-3 {
+  margin-bottom: 30px;
+}
+
+/* ===== RESPONSIVE UTILITIES ===== */
+@media (max-width: 768px) {
+
+  .login-card,
+  .modal,
+  .popup {
+    width: 90%;
+    max-width: 420px;
+  }
+
+  .appCard {
+    margin: 20px;
+    padding: 20px;
+  }
+
+  .homeBtn {
+    width: 70px;
+    height: 70px;
+    font-size: 30px;
+  }
+}
